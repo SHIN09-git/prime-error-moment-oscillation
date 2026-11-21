@@ -1,0 +1,44 @@
+@PrimeMoments.finite_schur : ∀ {ι : Type u_1} (s : Finset ι) (K : ι → ι → ℝ) (w : ι → ℝ) (B : ℝ),
+  (∀ i ∈ s, ∀ j ∈ s, 0 ≤ K i j) →
+    (∀ (i j : ι), K i j = K j i) →
+      (∀ i ∈ s, ∑ j ∈ s, K i j ≤ B) → ∑ i ∈ s, ∑ j ∈ s, K i j * w i * w j ≤ B * ∑ i ∈ s, w i ^ 2
+@PrimeMoments.arithmetic_profile_drop : ∀ {p r : ℝ},
+  0 < p →
+    1 < r →
+      ∃ u v,
+        1 < u ∧
+          u < v ∧
+            PrimeMoments.profile (1 + p / 2) r (PrimeMoments.density p) v <
+              PrimeMoments.profile (1 + p / 2) r (PrimeMoments.density p) u
+def PrimeMoments.ProfileReturns : ℝ → ℝ → Prop :=
+fun p r =>
+  ∃ T,
+    Filter.Tendsto T Filter.atTop Filter.atTop ∧
+      ∀ (b : ℝ),
+        1 < b →
+          Filter.Tendsto (fun n => PrimeMoments.moment p r (b * T n)) Filter.atTop
+            (nhds (PrimeMoments.profile (1 + p / 2) r (PrimeMoments.density p) b))
+@PrimeMoments.returns_of_phase_model : ∀ {G : Type u_1} [inst : Group G] [inst_1 : TopologicalSpace G] [CompactSpace G]
+  [IsTopologicalGroup G] [FirstCountableTopology G] {p r : ℝ} (s : G) (base : ℝ → G) (W : G → ℝ),
+  Continuous W →
+    (∀ (b : ℝ),
+        1 < b →
+          Filter.Tendsto (fun n => PrimeMoments.moment p r (b * Real.exp ↑n) - W (s ^ n * base b)) Filter.atTop
+            (nhds 0)) →
+      (∀ (b : ℝ), 1 < b → W (base b) = PrimeMoments.profile (1 + p / 2) r (PrimeMoments.density p) b) →
+        PrimeMoments.ProfileReturns p r
+@PrimeMoments.no_limit_of_returns : ∀ {p r : ℝ},
+  0 < p → 1 < r → PrimeMoments.ProfileReturns p r → ¬∃ L, Filter.Tendsto (PrimeMoments.moment p r) Filter.atTop (nhds L)
+PrimeMoments.Certificate.fourth_separation : ∀ (H L : ℝ),
+  ↑PrimeMoments.Certificate.highLower.sum / ↑PrimeMoments.Certificate.scale ≤ H →
+    L ≤ ↑PrimeMoments.Certificate.lowUpper.sum / ↑PrimeMoments.Certificate.scale →
+      7 / 50 < H ∧ L < 3 / 2500 ∧ 347 / 2500 < H - L
+'PrimeMoments.finite_schur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMoments.arithmetic_profile_drop' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMoments.return_of_approximation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMoments.phase_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMoments.returns_of_phase_model' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMoments.no_limit_of_returns' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PrimeMoments.Certificate.high_integer' depends on axioms: [propext]
+'PrimeMoments.Certificate.low_integer' depends on axioms: [propext]
+'PrimeMoments.Certificate.fourth_separation' depends on axioms: [propext, Classical.choice, Quot.sound]

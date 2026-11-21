@@ -1,0 +1,23 @@
+{
+  "method": "independent Arb interval sums",
+  "python_flint": "0.9.0",
+  "flint": "3.6.0",
+  "bits": 160,
+  "cells_per_band": 768,
+  "high": {
+    "b": "1048577/1048576",
+    "cells": 27648,
+    "enclosure": "[0.1427 +/- 7.97e-5]",
+    "lower_endpoint": "[0.142692681116440769 +/- 3.58e-19]",
+    "upper_endpoint": "[0.142779696289889659 +/- 3.76e-19]",
+    "threshold_pass": true
+  },
+  "low": {
+    "b": "4/3",
+    "cells": 3072,
+    "enclosure": "[0.0012 +/- 3.22e-5]",
+    "lower_endpoint": "[0.00116787358274450526 +/- 3.59e-21]",
+    "upper_endpoint": "[0.00119305461703334004 +/- 3.14e-21]",
+    "threshold_pass": true
+  }
+}

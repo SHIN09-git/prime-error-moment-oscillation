@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "Please cite the research preprint when referring to its results."
+title: "Oscillation of higher moments of the prime number theorem error"
+authors:
+  - name: "GPT-6.2 Astra"
+  - family-names: "JIN"
+    given-names: "HANZHE"
+date-released: "2026-11-22"
+repository-code: "https://github.com/SHIN09-git/prime-error-moment-oscillation"
+preferred-citation:
+  type: unpublished
+  title: "Oscillation of higher moments of the prime number theorem error"
+  authors:
+    - name: "GPT-6.2 Astra"
+    - family-names: "JIN"
+      given-names: "HANZHE"
+  year: 2026
+  month: 11
+  url: "https://github.com/SHIN09-git/prime-error-moment-oscillation"
