@@ -1,0 +1,52 @@
+{
+  "base_denominator": 16777216,
+  "bound_scale": 1000000000000000000,
+  "tail_and_count_arithmetic": "pass",
+  "threshold_checks": "pass",
+  "witnesses": {
+    "fourth_high": {
+      "base_numerator": 8514147,
+      "bounds": {
+        "4": [
+          2043287534197105262,
+          2043287534197105263
+        ],
+        "6": [
+          30440457600701849403,
+          30440457600701849404
+        ]
+      },
+      "cells": 249
+    },
+    "fourth_low": {
+      "base_numerator": 22610265,
+      "bounds": {
+        "4": [
+          1172971518225921,
+          1172971518225922
+        ]
+      },
+      "cells": 3
+    },
+    "second_high": {
+      "base_numerator": 8772728,
+      "bounds": {
+        "2": [
+          348791431969865494,
+          348791431969865495
+        ]
+      },
+      "cells": 251
+    },
+    "second_low": {
+      "base_numerator": 22098473,
+      "bounds": {
+        "2": [
+          21744911988289093,
+          21744911988289094
+        ]
+      },
+      "cells": 3
+    }
+  }
+}
