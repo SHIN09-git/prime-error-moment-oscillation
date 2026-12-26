@@ -77,3 +77,9 @@ typst compile --root paper paper/chinese.typ paper-chinese.pdf
 ```
 
 The repository's [SHA-256 manifest](SHA256SUMS) covers every distributed file except the manifest itself. On a system with GNU coreutils, run `sha256sum -c SHA256SUMS` from a clean checkout.
+
+## 授权 / License
+
+本项目有权许可的原创研究材料采用 [MITNC-1.1](LICENSE)。[授权说明](LICENSING.md)列出了适用版本和例外。
+
+See [license scope, exceptions and covered snapshots](LICENSING.md).
